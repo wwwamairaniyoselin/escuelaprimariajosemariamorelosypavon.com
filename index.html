@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escuela Primaria José María Morelos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --gold:#C8920A;--gold-light:#E8B020;--gold-pale:#FDF3D8;
+  --blue:#0A6FA8;--blue-mid:#1288C8;--blue-light:#2AAADE;
+  --blue-pale:#E8F5FD;--dark:#082038;--mid:#1A3A52;
+  --white:#fff;--gray:#F4F7FA;--text:#2C3E50;--sub:#5A7080;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Nunito',sans-serif;background:var(--gray);color:var(--text);}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--dark);color:rgba(255,255,255,.75);font-size:.78rem;padding:7px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+.topbar a{color:var(--gold-light);text-decoration:none;font-weight:700;}
+.topbar span{margin-right:16px;}
+
+/* ── HEADER ── */
+header{background:var(--blue);border-bottom:5px solid var(--gold);padding:16px 5%;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:200;box-shadow:0 4px 24px rgba(0,0,0,.25);}
+header img{height:82px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));}
+.htext h1{font-family:'Playfair Display',serif;font-size:1.55rem;color:var(--white);line-height:1.2;}
+.htext p{color:var(--gold-light);font-size:.78rem;font-weight:700;letter-spacing:1.2px;margin-top:3px;}
+nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+nav a{color:var(--white);text-decoration:none;font-weight:700;font-size:.78rem;padding:7px 15px;border-radius:6px;border:1.5px solid rgba(255,255,255,.25);transition:.2s;}
+nav a:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(145deg,var(--dark) 0%,var(--blue) 55%,var(--blue-mid) 100%);padding:72px 5% 56px;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:5px;background:linear-gradient(to right,var(--gold),var(--gold-light),var(--gold));}
+.hero-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:.75rem;font-weight:800;letter-spacing:2px;padding:5px 18px;border-radius:4px;margin-bottom:18px;text-transform:uppercase;}
+.hero h2{font-family:'Playfair Display',serif;font-size:3rem;color:var(--white);text-shadow:0 3px 12px rgba(0,0,0,.3);line-height:1.15;}
+.hero p{color:rgba(255,255,255,.8);font-size:1.05rem;margin-top:12px;max-width:560px;margin-left:auto;margin-right:auto;}
+.hero-btns{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:var(--dark);padding:13px 30px;border-radius:6px;font-weight:800;font-size:.9rem;text-decoration:none;border:none;cursor:pointer;transition:.2s;}
+.btn-primary:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:#fff;padding:13px 30px;border-radius:6px;font-weight:700;font-size:.9rem;text-decoration:none;border:2px solid rgba(255,255,255,.5);transition:.2s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── SECCIONES ── */
+section{padding:60px 5%;}
+.sec-head{text-align:center;margin-bottom:36px;}
+.sec-label{display:inline-block;background:var(--blue-pale);color:var(--blue);font-size:.72rem;font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:4px;text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:2rem;color:var(--dark);}
+.sec-title span{color:var(--gold);}
+.sec-line{width:48px;height:3px;background:var(--gold);margin:10px auto 0;border-radius:3px;}
+
+/* ── CARRUSEL ── */
+.car-wrap{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.18);}
+.car-track{display:flex;transition:transform .52s cubic-bezier(.4,0,.2,1);}
+.car-track img{min-width:100%;height:440px;object-fit:cover;}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(8,32,56,.6);color:#fff;border:none;cursor:pointer;width:46px;height:46px;font-size:1.2rem;border-radius:50%;z-index:10;transition:.2s;display:flex;align-items:center;justify-content:center;}
+.car-btn:hover{background:var(--gold);color:var(--dark);}
+.car-btn.prev{left:14px;}.car-btn.next{right:14px;}
+.car-dots{text-align:center;margin-top:10px;}
+.car-dots span{display:inline-block;width:8px;height:8px;background:#CBD5E0;border-radius:50%;margin:3px;cursor:pointer;transition:.2s;}
+.car-dots span.on{background:var(--gold);transform:scale(1.35);}
+
+/* ── CARDS ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;}
+.card{background:var(--white);border-radius:10px;padding:30px 22px;text-align:center;box-shadow:0 2px 14px rgba(0,0,0,.07);border-bottom:4px solid var(--gold);transition:.22s;}
+.card:hover{transform:translateY(-6px);box-shadow:0 10px 28px rgba(10,111,168,.15);}
+.card-icon{width:58px;height:58px;background:var(--blue-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--blue);font-size:1.5rem;}
+.card h3{font-size:.95rem;font-weight:800;margin-bottom:8px;}
+.card p{font-size:.83rem;color:var(--sub);line-height:1.6;}
+
+/* ── STAT BAR ── */
+.stats{background:var(--blue);display:flex;flex-wrap:wrap;justify-content:center;gap:0;}
+.stat{flex:1;min-width:160px;padding:28px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.15);}
+.stat:last-child{border:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold-light);font-weight:900;}
+.stat-lbl{font-size:.78rem;color:rgba(255,255,255,.75);margin-top:4px;font-weight:600;letter-spacing:.5px;}
+
+/* ── MISION/VISION ── */
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.mv-box{background:var(--white);border-radius:10px;padding:32px;border-left:5px solid var(--blue);box-shadow:0 2px 14px rgba(0,0,0,.07);}
+.mv-box.gold-b{border-left-color:var(--gold);}
+.mv-box h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--blue);margin-bottom:12px;}
+.mv-box.gold-b h3{color:var(--gold);}
+.mv-box p{font-size:.88rem;color:var(--sub);line-height:1.75;}
+
+/* ── VALORES ── */
+.valores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
+.valor{background:var(--white);border:2px solid var(--gold);color:var(--dark);padding:9px 22px;border-radius:6px;font-weight:800;font-size:.83rem;transition:.2s;}
+.valor:hover{background:var(--gold);color:var(--dark);}
+
+/* ── DIRECTOR ── */
+.dir-card{background:var(--white);border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.1);padding:40px;display:flex;align-items:center;gap:36px;max-width:720px;margin:0 auto;border-top:5px solid var(--blue);}
+.dir-img{width:148px;height:148px;border-radius:50%;object-fit:cover;border:4px solid var(--gold);box-shadow:0 4px 16px rgba(0,0,0,.15);flex-shrink:0;}
+.dir-info .cargo{color:var(--blue);font-weight:800;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.dir-info h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dark);margin-bottom:10px;}
+.dir-info p{font-size:.87rem;color:var(--sub);line-height:1.7;}
+
+/* ── EVENTOS WRAP ── */
+.ev-wrap{background:var(--dark);padding:60px 5%;}
+.ev-wrap .sec-label{background:rgba(255,255,255,.1);color:var(--gold-light);}
+.ev-wrap .sec-title{color:var(--white);}
+.ev-wrap .sec-line{background:var(--gold);}
+
+/* ── MAPA ── */
+#map{width:100%;height:420px;border-radius:12px;border:3px solid var(--blue);box-shadow:0 4px 20px rgba(0,0,0,.12);}
+
+/* ── FORM ── */
+.form-card{background:var(--white);border-radius:12px;padding:40px;box-shadow:0 4px 20px rgba(0,0,0,.09);max-width:580px;margin:0 auto;border-top:5px solid var(--blue);}
+.form-card label{display:block;font-size:.8rem;font-weight:800;color:var(--mid);margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;}
+.form-card input,.form-card textarea,.form-card select{width:100%;padding:11px 15px;border-radius:8px;border:1.5px solid #CBD5E0;font-family:'Nunito',sans-serif;font-size:.9rem;margin-bottom:16px;background:#FAFCFF;transition:.2s;color:var(--text);}
+.form-card input:focus,.form-card textarea:focus,.form-card select:focus{border-color:var(--blue);outline:none;background:var(--white);}
+.form-card textarea{min-height:100px;resize:vertical;}
+.btn-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;background:var(--blue);color:var(--white);border:none;border-radius:8px;font-size:.95rem;font-weight:800;cursor:pointer;transition:.2s;}
+.btn-send:hover{background:var(--dark);}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.65);padding:40px 5% 28px;}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+.foot-col h4{color:var(--gold-light);font-size:.85rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;}
+.foot-col p,.foot-col a{font-size:.82rem;line-height:1.9;color:rgba(255,255,255,.6);display:block;text-decoration:none;}
+.foot-col a:hover{color:var(--gold-light);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;text-align:center;font-size:.78rem;}
+.foot-bottom span{color:var(--gold-light);font-weight:800;}
+
+/* ── FLOATING BUTTONS ── */
+.fab-group{position:fixed;bottom:26px;right:26px;z-index:900;display:flex;flex-direction:column;gap:12px;align-items:flex-end;}
+.fab{width:54px;height:54px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 18px rgba(0,0,0,.25);transition:.2s;text-decoration:none;color:#fff;}
+.fab:hover{transform:scale(1.1);}
+.fab-phone{background:var(--blue);}
+.fab-chat{background:var(--gold);color:var(--dark);}
+
+/* ── CHATBOT ── */
+#chatbox{position:fixed;bottom:100px;right:26px;width:340px;background:var(--white);border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,.22);z-index:901;display:none;flex-direction:column;overflow:hidden;border:2px solid var(--blue);}
+#chatbox.open{display:flex;}
+.chat-header{background:var(--blue);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--dark);}
+.chat-header-text h4{font-size:.9rem;font-weight:800;}
+.chat-header-text p{font-size:.72rem;opacity:.8;}
+.chat-close{margin-left:auto;background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;opacity:.8;}
+.chat-close:hover{opacity:1;}
+.chat-body{padding:16px;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#F7FBFF;}
+.msg{max-width:82%;padding:10px 14px;border-radius:10px;font-size:.83rem;line-height:1.5;}
+.msg.bot{background:var(--white);border:1.5px solid #D4E8F5;color:var(--text);align-self:flex-start;border-bottom-left-radius:3px;}
+.msg.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:3px;}
+.chat-quick{padding:10px 14px;background:#EDF6FC;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #D4E8F5;}
+.qbtn{background:var(--white);border:1.5px solid var(--blue);color:var(--blue);font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer;transition:.18s;}
+.qbtn:hover{background:var(--blue);color:#fff;}
+.chat-input-row{display:flex;border-top:1px solid #D4E8F5;}
+.chat-input-row input{flex:1;border:none;padding:12px 14px;font-family:'Nunito',sans-serif;font-size:.85rem;outline:none;background:#fff;}
+.chat-input-row button{background:var(--blue);color:#fff;border:none;padding:0 16px;cursor:pointer;font-size:1rem;transition:.2s;}
+.chat-input-row button:hover{background:var(--dark);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .mv{grid-template-columns:1fr;}
+  .dir-card{flex-direction:column;text-align:center;}
+}
+@media(max-width:640px){
+  header{flex-wrap:wrap;}nav{margin:0;}
+  .hero h2{font-size:2rem;}
+  .foot-grid{grid-template-columns:1fr;}
+  .car-track img{height:220px;}
+  #chatbox{width:calc(100vw - 20px);right:10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div>
+    <span><i class="fas fa-map-marker-alt"></i> Zumpango, San Juan Zitlaltepec, C.P. 55628</span>
+    <span><i class="fas fa-phone"></i> <a href="tel:5643332458">564 333 2458</a></span>
+  </div>
+  <div><i class="fas fa-clock"></i> Turno Matutino &nbsp;|&nbsp; Lunes a Viernes 8:00 – 13:00 hrs</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <img src="EMBLEMA.jpeg" alt="Escudo">
+  <div class="htext">
+    <h1>Escuela Primaria<br>José María Morelos</h1>
+    <p>🏫 Zumpango · Estado de México · SEP</p>
+  </div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#director">Director</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#mapa">Ubicación</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <div class="hero-badge">Ciclo Escolar 2024 – 2025</div>
+  <h2>Formando el Futuro<br>de México</h2>
+  <p>Educación de calidad con valores, compromiso y excelencia académica en el corazón de Zumpango.</p>
+  <div class="hero-btns">
+    <a href="#nosotros" class="btn-primary">Conoce la Escuela</a>
+    <a href="#contacto" class="btn-outline">Solicitar Informes</a>
+  </div>
+</div>
+
+<!-- ESTADÍSTICAS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">6</div><div class="stat-lbl">Grados Escolares</div></div>
+  <div class="stat"><div class="stat-num">20+</div><div class="stat-lbl">Años de Trayectoria</div></div>
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-lbl">Docentes Capacitados</div></div>
+  <div class="stat"><div class="stat-num">300+</div><div class="stat-lbl">Alumnos Inscritos</div></div>
+</div>
+
+<!-- CARRUSEL PRINCIPAL -->
+<section style="background:var(--white);" id="galeria">
+  <div class="sec-head">
+    <div class="sec-label">Galería</div>
+    <h2 class="sec-title">Nuestra <span>Escuela</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="car-wrap">
+    <div class="car-track" id="trk1">
+      <img src="imguno.jpeg" alt="Imagen 1">
+      <img src="imgdos.jpeg" alt="Imagen 2">
+      <img src="imgtres.jpeg" alt="Imagen 3">
+      <img src="imgcuatro.jpeg" alt="Imagen 4">
+      <img src="imgcinco.jpeg" alt="Imagen 5">
+      <img src="imgseis.jpeg" alt="Imagen 6">
+      <img src="imgsiete.jpeg" alt="Imagen 7">
+      <img src="imgocho.jpeg" alt="Imagen 8">
+    </div>
+    <button class="car-btn prev" onclick="carMove('trk1','d1',-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="car-btn next" onclick="carMove('trk1','d1',1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="car-dots" id="d1"></div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="nosotros">
+  <div class="sec-head">
+    <div class="sec-label">Institución</div>
+    <h2 class="sec-title">¿Quiénes <span>Somos?</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cards">
+    <div class="card"><div class="card-icon"><i class="fas fa-school"></i></div><h3>Institución Pública</h3><p>Escuela oficial reconocida por la SEP con décadas de trayectoria educativa en Zumpango, Estado de México.</p></div>
+    <div class="card"><div class="card-icon"><i class="fas fa-users"></i></div><h3>Comunidad Unida</h3><p>Padres, alumnos y maestros trabajando juntos para lograr una formación integral y de calidad.</p></div>
+    <div class="card"><div class="card-icon"><i class="fas fa-book-open"></i></div><h3>Plan SEP</h3><p>Seguimos el plan curricular oficial con enfoque en valores, ciencias, humanidades y pensamiento crítico.</p></div>
+    <div class="card"><div class="card-icon"><i class="fas fa-medal"></i></div><h3>Excelencia Académica</h3><p>Comprometidos con el aprendizaje significativo y el desarrollo pleno de cada estudiante.</p></div>
+    <div class="card"><div class="card-icon"><i class="fas fa-futbol"></i></div><h3>Deporte & Cultura</h3><p>Actividades extracurriculares que fomentan el talento artístico, deportivo y social de los alumnos.</p></div>
+    <div class="card"><div class="card-icon"><i class="fas fa-shield-alt"></i></div><h3>Ambiente Seguro</h3><p>Instalaciones cuidadas y personal capacitado para garantizar el bienestar de cada alumno.</p></div>
+  </div>
+</section>
+
+<!-- MISIÓN Y VISIÓN -->
+<section style="background:var(--gray);">
+  <div class="sec-head">
+    <div class="sec-label">Filosofía</div>
+    <h2 class="sec-title">Misión & <span>Visión</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="mv">
+    <div class="mv-box">
+      <h3><i class="fas fa-bullseye" style="margin-right:8px"></i>Misión</h3>
+      <p>Brindar educación primaria de calidad que fomente el desarrollo integral del alumno mediante una formación en valores, pensamiento crítico y habilidades para la vida, garantizando un ambiente inclusivo, seguro y motivador para toda la comunidad escolar.</p>
+    </div>
+    <div class="mv-box gold-b">
+      <h3><i class="fas fa-star" style="margin-right:8px"></i>Visión</h3>
+      <p>Ser una escuela reconocida en la comunidad de Zumpango por su excelencia académica, su enfoque humanista y su capacidad de transformar vidas, preparando niñas y niños para afrontar los retos del siglo XXI con confianza, valores y conocimiento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section style="background:var(--white);">
+  <div class="sec-head">
+    <div class="sec-label">Principios</div>
+    <h2 class="sec-title">Nuestros <span>Valores</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="valores">
+    <span class="valor">🤝 Respeto</span>
+    <span class="valor">💡 Responsabilidad</span>
+    <span class="valor">❤️ Honestidad</span>
+    <span class="valor">🌱 Solidaridad</span>
+    <span class="valor">🏆 Superación</span>
+    <span class="valor">🤗 Inclusión</span>
+    <span class="valor">🌍 Identidad Nacional</span>
+    <span class="valor">⚖️ Valores Cívicos</span>
+    <span class="valor">🎓 Amor al Estudio</span>
+  </div>
+</section>
+
+<!-- DIRECTOR -->
+<section style="background:var(--gray);" id="director">
+  <div class="sec-head">
+    <div class="sec-label">Liderazgo</div>
+    <h2 class="sec-title">Nuestro <span>Director</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="dir-card">
+    <img src="director.jpg" alt="Director" class="dir-img">
+    <div class="dir-info">
+      <div class="cargo">Director General</div>
+      <h3>Juan Cabrera Montes</h3>
+      <p>Licenciado en Educación Primaria con más de 15 años de experiencia en el ámbito educativo. Comprometido con el desarrollo integral de cada alumno y con el fortalecimiento constante de la comunidad escolar. Bajo su liderazgo, la escuela ha avanzado en calidad académica, participación de padres de familia y bienestar estudiantil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<div class="ev-wrap" id="eventos">
+  <div class="sec-head">
+    <div class="sec-label">Momentos</div>
+    <h2 class="sec-title">Eventos <span style="color:var(--gold-light)">Escolares</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="car-wrap">
+    <div class="car-track" id="trk2">
+      <img src="eventouno.jpg" alt="Evento 1">
+      <img src="eventodos.jpg" alt="Evento 2">
+      <img src="eventostres.jpg" alt="Evento 3">
+      <img src="eventocuatro.jpg" alt="Evento 4">
+      <img src="eventocinco.jpg" alt="Evento 5">
+      <img src="eventoseis.jpg" alt="Evento 6">
+    </div>
+    <button class="car-btn prev" onclick="carMove('trk2','d2',-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="car-btn next" onclick="carMove('trk2','d2',1)"><i class="fas fa-chevron-right"></i></button>
+  </div>
+  <div class="car-dots" id="d2"></div>
+</div>
+
+<!-- MAPA -->
+<section style="background:var(--white);" id="mapa">
+  <div class="sec-head">
+    <div class="sec-label">Ubicación</div>
+    <h2 class="sec-title">¿Dónde <span>Estamos?</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <p style="text-align:center;margin-bottom:22px;color:var(--sub);font-size:.88rem;">
+    <i class="fas fa-map-marker-alt" style="color:var(--gold)"></i>
+    Calle Morelos / Av. 16 de Septiembre, Barrio de Santa María, San Juan Zitlaltepec, Zumpango, Méx. C.P. 55628
+  </p>
+  <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3747.0!2d-99.09873!3d19.79423!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1e2a7c8a00001%3A0x0!2sZumpango%2C+M%C3%A9xico!5e0!3m2!1ses!2smx!4v1690000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<!-- CONTACTO -->
+<section style="background:var(--gray);" id="contacto">
+  <div class="sec-head">
+    <div class="sec-label">Escríbenos</div>
+    <h2 class="sec-title">Recomendaciones & <span>Contacto</span></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="form-card">
+    <p style="text-align:center;margin-bottom:22px;color:var(--sub);font-size:.88rem;">¿Tienes una sugerencia o deseas información? Tu mensaje llegará directo a nuestro WhatsApp.</p>
+    <label>Nombre completo</label>
+    <input type="text" id="f-nombre" placeholder="Tu nombre">
+    <label>Tipo de mensaje</label>
+    <select id="f-tipo">
+      <option value="">Selecciona una opción...</option>
+      <option>Recomendación general</option>
+      <option>Solicitud de información</option>
+      <option>Inscripciones</option>
+      <option>Felicitación</option>
+      <option>Queja o sugerencia</option>
+    </select>
+    <label>Mensaje</label>
+    <textarea id="f-msg" placeholder="Escribe tu mensaje aquí..."></textarea>
+    <button class="btn-send" onclick="enviarWA()">
+      <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <img src="EMBLEMA.jpeg" alt="Escudo" style="height:72px;margin-bottom:14px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4));">
+      <h4>Escuela Primaria<br>José María Morelos</h4>
+      <p>Formando ciudadanos con valores, conocimiento y compromiso con México.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Contacto</h4>
+      <a href="tel:5643332458"><i class="fas fa-phone" style="width:18px"></i> 564 333 2458</a>
+      <a href="#mapa"><i class="fas fa-map-marker-alt" style="width:18px"></i> Barrio de Santa María, Zumpango</a>
+      <a href="#"><i class="fas fa-clock" style="width:18px"></i> Lun – Vie · 8:00 – 13:00 hrs</a>
+    </div>
+    <div class="foot-col">
+      <h4>Navegación</h4>
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Quiénes Somos</a>
+      <a href="#director">Director</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#mapa">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p style="margin-top:6px;opacity:.5;">© 2025 Escuela Primaria José María Morelos · Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<!-- FAB BUTTONS -->
+<div class="fab-group">
+  <a class="fab fab-phone" href="tel:5643332458" title="Llamar para informes"><i class="fas fa-phone"></i></a>
+  <button class="fab fab-chat" onclick="toggleChat()" title="Chatbot de ayuda"><i class="fas fa-robot"></i></button>
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbox">
+  <div class="chat-header">
+    <div class="chat-avatar"><i class="fas fa-graduation-cap"></i></div>
+    <div class="chat-header-text"><h4>Asistente Escolar</h4><p>Respuesta inmediata</p></div>
+    <button class="chat-close" onclick="toggleChat()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick" id="quickBtns"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chatIn" placeholder="Escribe tu pregunta..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<script>
+// ─── CARRUSEL ───
+window._idx={};window._goTo={};
+function initCar(tid,did,n){
+  let i=0;const t=document.getElementById(tid),d=document.getElementById(did);
+  for(let k=0;k<n;k++){const s=document.createElement('span');if(k===0)s.classList.add('on');s.onclick=()=>gt(k);d.appendChild(s);}
+  function gt(x){i=(x+n)%n;t.style.transform=`translateX(-${i*100}%)`;d.querySelectorAll('span').forEach((s,k)=>s.classList.toggle('on',k===i));}
+  window._idx[tid]=()=>i;window._goTo[tid]=gt;
+  setInterval(()=>gt(i+1),4200);
+}
+function carMove(tid,did,dir){const n=document.getElementById(tid).children.length;window._goTo[tid]((window._idx[tid]()+dir+n)%n);}
+initCar('trk1','d1',9);
+initCar('trk2','d2',6);
+
+// ─── WHATSAPP FORM ───
+function enviarWA(){
+  const n=document.getElementById('f-nombre').value.trim()||'Sin nombre';
+  const t=document.getElementById('f-tipo').value||'General';
+  const m=document.getElementById('f-msg').value.trim();
+  if(!m){alert('Por favor escribe tu mensaje.');return;}
+  const txt=`Hola, soy *${n}*.\n*Tipo:* ${t}\n*Mensaje:* ${m}\n\n_(Desde el sitio web de la Escuela Primaria José María Morelos)_`;
+  window.open(`https://wa.me/5643332458?text=${encodeURIComponent(txt)}`,'_blank');
+}
+
+// ─── CHATBOT ───
+const BOT={
+  'inscripciones':'📋 Las inscripciones se realizan en la dirección de la escuela de lunes a viernes en horario de 8:00 a 13:00 hrs. Necesitas acta de nacimiento, CURP, cartilla de vacunación y comprobante de domicilio.',
+  'horario':'🕗 El turno matutino inicia a las 8:00 am y concluye a la 1:00 pm de lunes a viernes.',
+  'director':'👨‍💼 El director de la escuela es el Lic. Juan Cabrera Montes. Puedes localizarlo directamente en la dirección escolar.',
+  'ubicacion':'📍 Nos encontramos en Calle Morelos / Av. 16 de Septiembre, Barrio de Santa María, San Juan Zitlaltepec, Zumpango, Méx. C.P. 55628.',
+  'telefono':'📞 Nuestro teléfono de contacto es 564 333 2458. También puedes escribirnos por WhatsApp.',
+  'eventos':'🎉 Los eventos escolares como festivales, honores a la bandera y ceremonias se publican en el tablero de avisos y en esta página web.',
+  'uniformes':'👕 El uniforme oficial incluye playera azul con el escudo de la escuela, pants azul marino y tenis blancos. Para educación física se usa pants gris.',
+  'materiales':'📚 La lista de útiles escolares se entrega al inicio de cada ciclo escolar. Puedes solicitarla directamente en la dirección.',
+  'maestros':'👩‍🏫 Contamos con más de 15 docentes capacitados y certificados, uno por grupo. También hay personal de apoyo y USAER.',
+  'whatsapp':'💬 Puedes contactarnos por WhatsApp al número 564 333 2458 para recibir información personalizada.',
+};
+const QUICK=['Inscripciones','Horario','Ubicación','Director','Uniforme','Materiales','Maestros','WhatsApp'];
+
+function toggleChat(){
+  const c=document.getElementById('chatbox');
+  const open=!c.classList.contains('open');
+  c.classList.toggle('open',open);
+  if(open&&document.getElementById('chatBody').children.length===0){
+    addMsg('bot','👋 ¡Hola! Soy el asistente de la Escuela Primaria José María Morelos. Elige una opción o escribe tu pregunta.');
+    renderQuick();
+  }
+}
+function renderQuick(){
+  const qb=document.getElementById('quickBtns');qb.innerHTML='';
+  QUICK.forEach(q=>{const b=document.createElement('button');b.className='qbtn';b.textContent=q;b.onclick=()=>handleQ(q);qb.appendChild(b);});
+}
+function addMsg(who,txt){
+  const div=document.createElement('div');div.className=`msg ${who}`;div.textContent=txt;
+  const body=document.getElementById('chatBody');body.appendChild(div);body.scrollTop=9999;
+}
+function handleQ(q){
+  addMsg('user',q);
+  const key=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const found=Object.keys(BOT).find(k=>key.includes(k));
+  setTimeout(()=>addMsg('bot',found?BOT[found]:'🤔 Para más información comunícate al 564 333 2458 o escríbenos por WhatsApp.'),400);
+}
+function sendChat(){
+  const inp=document.getElementById('chatIn');
+  const txt=inp.value.trim();if(!txt)return;
+  addMsg('user',txt);inp.value='';
+  const key=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const found=Object.keys(BOT).find(k=>key.includes(k));
+  setTimeout(()=>addMsg('bot',found?BOT[found]:'🤔 No tengo esa información disponible. Comunícate al 564 333 2458 o usa el formulario de contacto.'),500);
+}
+</script>
+</body>
+</html>
